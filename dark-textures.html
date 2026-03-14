@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Dark Textures – Roblox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0a0a0b;
+      --surface: #111114;
+      --border:  #1e1e24;
+      --accent:  #c8ff00;
+      --accent2: #ff4d00;
+      --text:    #e8e8e0;
+      --muted:   #5a5a62;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,255,0,0.07) 0%, transparent 70%);
+      top: -150px; left: -100px;
+      animation: drift1 14s ease-in-out infinite alternate;
+    }
+    .blob-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,77,0,0.07) 0%, transparent 70%);
+      bottom: -100px; right: -80px;
+      animation: drift2 18s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 { to { transform: translate(60px, 80px); } }
+    @keyframes drift2 { to { transform: translate(-60px, -60px); } }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    header {
+      padding: 60px 0 0;
+      text-align: center;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200,255,0,0.25);
+      padding: 5px 14px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(68px, 14vw, 140px);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+    h1 span {
+      display: block;
+      color: var(--accent);
+      text-shadow: 0 0 60px rgba(200,255,0,0.35);
+    }
+
+    .subtitle {
+      margin-top: 24px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), var(--accent2), var(--border), transparent);
+      margin: 60px 0;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 44px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.8s 0.35s ease both;
+      transition: border-color 0.3s;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .card:hover { border-color: rgba(200,255,0,0.2); }
+
+    .card-info { flex: 1; min-width: 200px; }
+    .file-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+    .file-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .file-meta {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(200,255,0,0.08);
+      border: 1px solid rgba(200,255,0,0.15);
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-top: 10px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #0a0a0b;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 32px;
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+    .btn-download::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,255,0,0.25); }
+    .btn-download:hover::after { opacity: 1; }
+    .btn-download:active { transform: translateY(0); }
+    .btn-download svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 20px;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+    .feat { background: var(--surface); padding: 24px 28px; transition: background 0.25s; }
+    .feat:hover { background: #141417; }
+    .feat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted); margin-bottom: 6px; }
+    .feat-value { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--text); letter-spacing: 0.04em; }
+
+    .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin: 52px 0 18px;
+      animation: fadeUp 0.8s 0.55s ease both;
+    }
+
+    .textures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      animation: fadeUp 0.8s 0.6s ease both;
+      margin-bottom: 60px;
+    }
+    .tex-item {
+      background: var(--surface);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+    .tex-item:hover { background: #141417; }
+    .tex-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.5;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .tex-item:hover .tex-dot { opacity: 1; }
+    .tex-name { font-size: 13px; color: var(--text); text-transform: capitalize; letter-spacing: 0.02em; }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 50px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      animation: fadeUp 0.8s 0.65s ease both;
+    }
+    footer strong { color: var(--accent); font-weight: 500; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="wrapper">
+
+    <header>
+      <div class="eyebrow">Roblox &nbsp;·&nbsp; No login &nbsp;·&nbsp; Totally free</div>
+      <h1>Free Dark<span>Textures</span></h1>
+      <p class="subtitle">Hand-picked dark textures made for Roblox. Drop them straight into your game — no strings attached.</p>
+    </header>
+
+    <div class="rule"></div>
+
+    <div class="card">
+      <div class="card-info">
+        <span class="file-icon">🖤</span>
+        <div class="file-name">Dark Textures Roblox</div>
+        <div class="file-meta">ZIP Archive &nbsp;·&nbsp; 23 Textures &nbsp;·&nbsp; Royalty Free</div>
+        <span class="pill">Free Download</span>
+      </div>
+      <a class="btn-download" href="dark_textures_roblox.zip" download>
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Now
+      </a>
+    </div>
+
+    <div class="features">
+      <div class="feat"><div class="feat-label">Format</div><div class="feat-value">ZIP</div></div>
+      <div class="feat"><div class="feat-label">Textures</div><div class="feat-value">23 Files</div></div>
+      <div class="feat"><div class="feat-label">License</div><div class="feat-value">Free Use</div></div>
+      <div class="feat"><div class="feat-label">Cost</div><div class="feat-value">$0.00</div></div>
+    </div>
+
+    <div class="section-label">What's inside</div>
+
+    <div class="textures-grid">
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Brick</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Cobblestone</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Concrete</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Diamondplate</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Fabric</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Glass</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Granite</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Grass</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Ice</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Marble</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Metal</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Pebble</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Plastic</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Rust</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Sand</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Sky</div></div>
+      <div class="tex-item"><div class="tex-dot"></div><div class="tex-name">Slate</div></div>
+    </div>
+
+    <footer>
+      Made with care &nbsp;·&nbsp; <strong>Dark Textures for Roblox</strong> &nbsp;·&nbsp; Free forever
+    </footer>
+
+  </div>
+</body>
+</html>
